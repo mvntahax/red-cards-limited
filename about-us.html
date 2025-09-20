@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Red Cards Limited | Made by @mvntahax</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    @font-face {
+      font-family: poppins;
+      src: url(/Poppins/Poppins-Light.ttf);
+    }
+
+    * {
+      font-family: poppins;
+    }
+
+    h2 {
+      font-size: 2.6rem;
+      /* Larger heading */
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateY(50px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .card {
+      transition: transform 0.3s ease;
+      animation: fadeIn 1s ease-in forwards;
+    }
+
+    h2 {
+      animation: slideIn 1s ease-out forwards;
+    }
+
+    #card {
+      transition: transform 0.3s ease-in-out;
+    }
+
+    #card:hover {
+      transform: translateY(-5px);
+    }
+
+    p {
+      animation: fadeIn 1.5s ease-in forwards;
+      color: #6E6E6E;
+    }
+
+    .shadow-sm {
+      box-shadow: 0 0 0.1rem rgba(0, 0, 0, 0.075);
+    }
+
+    .card-title {
+      color: #1C1C1C;
+    }
+
+    .text-primary {
+      color: #E3342F !important;
+    }
+
+    .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(255, 255, 255, 0.75);
+      /* Transparent white */
+      opacity: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.3s ease;
+    }
+
+
+    .card:hover .overlay {
+      opacity: 1;
+    }
+
+
+    .overlay a {
+      font-size: 1rem;
+      padding: 10px 20px;
+      background-color: #E3342F;
+      color: white;
+      text-decoration: none;
+      border-radius: 100px;
+      border: none;
+    }
+
+
+    .overlay a:hover {
+      background-color: #B52F26;
+    }
+
+    .overlay a:active {
+      background-color: #B52F26;
+    }
+
+    .btn:focus,
+    .btn:active {
+      outline: none !important;
+      box-shadow: none !important;
+    }
+
+    #paragraph {
+      text-align: justify;
+    }
+
+    .sidebar {
+      width: 250px;
+      height: 100vh;
+      background: #1c1c1c;
+      color: white;
+      position: fixed;
+      top: 0;
+      left: -250px;
+      transition: 0.3s;
+      padding-top: 50px;
+      z-index: 9999;
+    }
+
+    .sidebar.active {
+      left: 0;
+    }
+
+    body {
+      z-index: 1;
+      position: relative;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .sidebar ul li {
+      padding: 15px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .sidebar ul li:hover {
+      background: #E3342F;
+    }
+
+    .sidebar ul li i {
+      margin-left: 10px;
+      margin-right: 15px;
+    }
+
+    .submenu {
+      display: none;
+      padding-left: 20px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .submenu.active {
+      display: block;
+    }
+
+    .close-btn {
+      font-size: 25px;
+      cursor: pointer;
+      background: transparent;
+      color: white;
+      padding: 10px;
+      border-radius: 50%;
+      position: absolute;
+      top: 0px;
+      right: 15px;
+      z-index: 10001;
+      transition: all 0.3s ease;
+    }
+
+    .close-btn:hover {
+      color: #E3342F;
+    }
+
+    .toggle-btn {
+      position: absolute;
+      top: 0px;
+      right: 10px;
+      font-size: 30px;
+      cursor: pointer;
+      color: #E3342F;
+      padding: 10px 15px;
+      border-radius: 5px;
+      z-index: 10000;
+      transition: all 0.3s ease;
+
+    }
+
+    .toggle-btn:hover {
+      color: #B52F26;
+    }
+
+    .logo {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .logo img {
+      max-width: 90px;
+      height: auto;
+    }
+
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #F8F9FA;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #6E6E6E;
+    }
+
+    @media (max-width: 768px) {
+      .logo img {
+        max-width: 70px;
+      }
+    }
+
+    a {
+      text-decoration: none;
+      color: #fff;
+    }
+
+    a:hover {
+      text-decoration: none;
+      color: #fff;
+    }
+
+    footer {
+      background-color: #F8F9FA;
+      color: #2E2E2E;
+      border-radius: 30px 30px 0 0;
+    }
+
+    footer {
+      font-size: 0.95rem;
+      color: #2E2E2E;
+    }
+
+    h6 {
+      font-size: 1.1rem;
+    }
+
+    footer .text-dark {
+      color: #2E2E2E !important;
+    }
+
+    footer .text-dark:hover {
+      color: #E3342F;
+    }
+
+    footer .social-icon {
+      font-size: 1rem;
+      transition: transform 0.3s, color 0.3s;
+    }
+
+    footer .social-icon:hover {
+      transform: scale(1.1);
+      color: #E3342F !important;
+    }
+
+    footer .list-unstyled li a {
+      transition: color 0.3s;
+    }
+
+    footer .list-unstyled li a:hover {
+      color: #E3342F !important;
+    }
+
+    footer .col-md-2 {
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+
+<body>
+  <div style="background-color: #F8F9FA;" class="col-12">
+
+    <div class="logo">
+      <img src="logo.png" alt="">
+    </div>
+
+    <div class="toggle-btn" onclick="toggleSidebar()">
+      <i class="fas fa-bars"></i>
+    </div>
+
+
+    <div class="sidebar" id="sidebar">
+
+      <div class="close-btn" onclick="toggleSidebar()">
+        <i class="fas fa-times"></i>
+      </div>
+
+      <ul>
+        <li><i class="bi bi-house-door"></i><a href="index.html"><b> Home</b></a></li>
+        <li onclick="toggleMenu('cardsMenu')">
+          <i class="bi bi-card-list"></i><b> Cards </b><i class="fas fa-chevron-down" style="margin-left:auto;"></i>
+        </li>
+
+        <ul id="cardsMenu" class="submenu">
+          <li><i class="bi bi-gift"></i><a href="birthday.html"> Birthday Cards</a></li>
+          <li><i class="bi bi-heart"></i><a href="wedding.html"> Wedding Cards</a></li>
+          <li><i class="bi bi-calendar-heart"></i><a href="anniversary.html"> Anniversary Cards</a></li>
+          <li><i class="bi bi-gem"></i><a href="engagement.html"> Engagement Cards</a></li>
+          <li><i class="bi bi-chat-heart"></i><a href="thank-you.html"> Thank You Cards</a></li>
+          <li><i class="bi bi-mortarboard"></i><a href="graduation.html"> Graduation Cards</a></li>
+          <li><i class="bi bi-heart-fill"></i><a href="valentine.html"> Valentine's Cards</a></li>
+          <li><i class="bi bi-flower1"></i><a href="mother-day.html"> Mother's Day Cards</a></li>
+          <li><i class="bi bi-person"></i><a href="father-day.html"> Father's Day Cards</a></li>
+          <li><i class="bi bi-emoji-frown"></i><a href="sorry.html"> Sorry Cards</a></li>
+        </ul>
+
+        <li><i class="bi bi-info-circle"></i><a href="about-us.html"><b> About Us</b></a></li>
+        <li><i class="bi bi-envelope"></i><a href="contact-us.html"><b> Contact Us</b></a></li>
+      </ul>
+    </div>
+
+    <script>
+      function toggleSidebar() {
+        document.getElementById("sidebar").classList.toggle("active");
+      }
+
+      function toggleMenu(id) {
+        document.getElementById(id).classList.toggle("active");
+      }
+    </script>
+
+    <!-- Our Story Section -->
+
+    <section class="py-5 mt-3" style="background-color: #F8F9FA;">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-md-6">
+            <h2 class="mb-4">Our <span style="color: #E3342F;">Story</span></h2>
+            <p id="paragraph">Red Cards Limited was founded with a passion for creating meaningful connections. We offer
+              a wide range of beautifully designed greeting cards for every occasion, helping you express your emotions
+              and celebrate life’s special moments with the ones you love.</p>
+            <p id="paragraph">At Red Cards Limited, we create beautifully designed greeting cards for every occasion.
+              Whether it’s a birthday, wedding, or any special moment, our mission is to help you express your emotions
+              and connect with those who matter most.</p>
+          </div>
+          <div class="col-md-6">
+            <img src="/bg.avif" alt="Our Story" class="img-fluid rounded shadow-sm"
+              style="opacity: 0; animation: fadeIn 0.5s ease-in forwards 0.5s;">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Values Section -->
+    <section style="background-color: #fff;" class="py-5">
+      <div class="container">
+        <h2 class="text-center mb-5">Our <span style="color: #E3342F;">Values</span></h2>
+        <div class="row">
+          <div id="card" class="col-md-3 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body text-center">
+                <i class="fa-solid fa-medal text-primary fa-3x mb-3"></i>
+                <h4 class="card-title mb-3">Premium-Quality Equipment</h4>
+                <p class="card-text">Built for durability, safety, and performance.</p>
+              </div>
+            </div>
+          </div>
+          <div id="card" class="col-md-3 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body text-center">
+                <i class="fa-solid fa-feather text-primary fa-3x mb-3"></i>
+                <h4 class="card-title mb-3">Innovative Designs</h4>
+                <p class="card-text">Sleek, modern, and tailored to your workout needs.</p>
+              </div>
+            </div>
+          </div>
+          <div id="card" class="col-md-3 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body text-center">
+                <i class="fa-solid fa-hand-holding-dollar text-primary fa-3x mb-3"></i>
+                <h4 class="card-title mb-3">Transparent Pricing</h4>
+                <p class="card-text">Affordable options with no hidden costs.</p>
+              </div>
+            </div>
+          </div>
+          <div id="card" class="col-md-3 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body text-center">
+                <i class="fa-solid fa-car-side text-primary fa-3x mb-3"></i>
+                <h4 class="card-title mb-3">Fast Delivery</h4>
+                <p class="card-text">Reliable shipping to keep your goals on track.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Card Categories Section -->
+    <section style="background-color: #fff;" class="py-5">
+      <div class="container">
+        <h2 class="text-center mb-5">Our <span style="color: #E3342F;">Card</span> Categories</h2>
+        <div class="row">
+          <div class="col-md-3 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body text-center">
+                <i class="bi bi-gift text-primary fa-3x mb-3"></i>
+                <h4 class="card-title mb-3">Birthday Cards</h4>
+                <p class="card-text">Cards that make birthdays unforgettable!</p>
+              </div>
+              <div class="overlay">
+                <a href="/birthday.html" class="btn btn-primary">View Cards</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body text-center">
+                <i class="bi bi-heart text-primary fa-3x mb-3"></i>
+                <h4 class="card-title mb-3">Wedding Cards</h4>
+                <p class="card-text">Sealed with love for your happily ever after!</p>
+              </div>
+              <div class="overlay">
+                <a href="/wedding.html" class="btn btn-primary">View Cards</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body text-center">
+                <i class="bi bi-calendar-heart text-primary fa-3x mb-3"></i>
+                <h4 class="card-title mb-3">Anniversary Cards</h4>
+                <p class="card-text">A little card for your big love story!</p>
+              </div>
+              <div class="overlay">
+                <a href="/anniversary.html" class="btn btn-primary">View Cards</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body text-center">
+                <i class="bi bi-gem text-primary fa-3x mb-3"></i>
+                <h4 class="card-title mb-3">Engagement Cards</h4>
+                <p class="card-text">A card to celebrate your big step into forever!</p>
+              </div>
+              <div class="overlay">
+                <a href="/engagement.html" class="btn btn-primary">View Cards</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body text-center">
+                <i class="bi bi-chat-heart text-primary fa-3x mb-3"></i>
+                <h4 class="card-title mb-3">Thank You Cards</h4>
+                <p class="card-text">Grateful cards to show appreciation and thankfulness!</p>
+              </div>
+              <div class="overlay">
+                <a href="/thank-you.html" class="btn btn-primary">View Cards</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body text-center">
+                <i class="bi bi-mortarboard text-primary fa-3x mb-3"></i>
+                <h4 class="card-title mb-3">Graduation Cards</h4>
+                <p class="card-text">Inspirational cards to celebrate academic achievements!</p>
+              </div>
+              <div class="overlay">
+                <a href="/graduation.html" class="btn btn-primary">View Cards</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body text-center">
+                <i class="bi bi-heart-fill text-primary fa-3x mb-3"></i>
+                <h4 class="card-title mb-3">Valentine Cards</h4>
+                <p class="card-text">Sealed with a kiss, delivered with love!</p>
+              </div>
+              <div class="overlay">
+                <a href="/valentine.html" class="btn btn-primary">View Cards</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body text-center">
+                <i class="bi bi-flower1 text-primary fa-3x mb-3"></i>
+                <h4 class="card-title mb-3">Mother's Day Cards</h4>
+                <p class="card-text">Sealed with love for the most amazing mom!</p>
+              </div>
+              <div class="overlay">
+                <a href="/mother-day.html" class="btn btn-primary">View Cards</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body text-center">
+                <i class="bi bi-person text-primary fa-3x mb-3"></i>
+                <h4 class="card-title mb-3">Father's Day Cards</h4>
+                <p class="card-text">Heartfelt cards to celebrate and honor fathers!</p>
+              </div>
+              <div class="overlay">
+                <a href="/father-day.html" class="btn btn-primary">View Cards</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body text-center">
+                <i class="bi bi-emoji-frown text-primary fa-3x mb-3"></i>
+                <h4 class="card-title mb-3">Sorry Cards</h4>
+                <p class="card-text">Thoughtful cards to express apologies and remorse!</p>
+              </div>
+              <div class="overlay">
+                <a href="/sorry.html" class="btn btn-primary">View Cards</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+  </section>
+
+  <footer class="bg-light text-dark py-5">
+    <div class="container">
+      <div class="row justify-content-center text-center text-md-start">
+        <!-- Categories -->
+        <div class="col-6 col-md-2 mb-4">
+          <h6 class="fw-bold mb-3">Celebrations</h6>
+          <ul class="list-unstyled">
+            <li><a href="/birthday.html" class="text-dark">Birthday Cards</a></li>
+            <li><a href="/graduation.html" class="text-dark">Graduation Cards</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-2 mb-4">
+          <h6 class="fw-bold mb-3">With Love</h6>
+          <ul class="list-unstyled">
+            <li><a href="/wedding.html" class="text-dark">Wedding Cards</a></li>
+            <li><a href="/anniversary.html" class="text-dark">Anniversary Cards</a></li>
+            <li><a href="/engagement.html" class="text-dark">Engagement Cards</a></li>
+            <li><a href="/valentine.html" class="text-dark">Valentine Cards</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-2 mb-4">
+          <h6 class="fw-bold mb-3">Greeting Cards</h6>
+          <ul class="list-unstyled">
+            <li><a href="/thank-you.html" class="text-dark">Thank You</a></li>
+            <li><a href="/mother-day.html" class="text-dark">Mother's Day</a></li>
+            <li><a href="/father-day.html" class="text-dark">Father's Day</a></li>
+            <li><a href="/sorry.html" class="text-dark">Sorry Cards</a></li>
+          </ul>
+        </div>
+
+        <!-- Company Info -->
+        <div class="col-6 col-md-2 mb-4">
+          <h6 class="fw-bold mb-3">Company</h6>
+          <ul class="list-unstyled">
+            <li><a href="/about-us.html" class="text-dark">About Us</a></li>
+            <li><a href="#" class="text-dark">Blog</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-2 mb-4">
+          <h6 class="fw-bold mb-3">Support</h6>
+          <ul class="list-unstyled">
+            <li><a href="/contact-us.html" class="text-dark">Contact Us</a></li>
+            <li><a href="#" class="text-dark">Help</a></li>
+            <li><a href="#" class="text-dark">Privacy Policy</a></li>
+            <li><a href="#" class="text-dark">Terms of Use</a></li>
+          </ul>
+        </div>
+
+        <!-- Social Media -->
+        <div class="col-12 col-md-2 text-center mb-4">
+          <h6 class="fw-bold mb-3">Follow Us</h6>
+          <div class="d-flex justify-content-center">
+            <a href="https://www.facebook.com" class="me-2 text-dark social-icon"><i class="fab fa-facebook"></i></a>
+            <a href="https://www.pinterest.com" class="me-2 text-dark social-icon"><i class="fab fa-pinterest"></i></a>
+            <a href="https://www.youtube.com" class="me-2 text-dark social-icon"><i class="fab fa-youtube"></i></a>
+            <a href="https://www.instagram.com" class="me-2 text-dark social-icon"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.tiktok.com" class="me-2 text-dark social-icon"><i class="fab fa-tiktok"></i></a>
+            <a href="https://web.whatsapp.com" class="me-2 text-dark social-icon"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>
+      <hr style="color: #bbb;">
+      <!-- Copyright -->
+      <div class="text-center">
+        <p class="mb-0">&copy; 2025 Red Cards Limited. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>

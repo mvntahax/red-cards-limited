@@ -1,0 +1,2368 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Father's Day Cards - Red Cards Limited | Made by @mvntahax</title>
+  <!-- Bootstrap 5.0.2 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    .container {
+      border-radius: 10px;
+    }
+
+    @font-face {
+      font-family: poppins;
+      src: url(/Poppins/Poppins-Light.ttf);
+    }
+
+    * {
+      font-family: poppins;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateY(50px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    #card {
+      animation: fadeIn 1s ease-in forwards;
+    }
+
+    h1 {
+      animation: slideIn 1s ease-out forwards;
+    }
+
+    #para {
+      animation: fadeIn 1.5s ease-in forwards;
+    }
+
+    #card {
+      transition: transform 0.3s ease;
+    }
+
+    #card {
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    #card[style="display: none;"] {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+
+    #card:hover {
+      transform: scale(1.03);
+    }
+
+    .modal-body {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .modal-image {
+      max-width: 40%;
+    }
+
+    .modal-details {
+      flex-grow: 1;
+    }
+
+    .modal-content {
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    textarea:hover {
+      border-color: #E3342F;
+    }
+
+    .sale-badge {
+      position: absolute;
+      top: 0;
+      left: 0;
+      background-color: #E3342F;
+      color: #FFFFFF;
+      padding: 5px 10px;
+      border-radius: 0 0 8px 0;
+      z-index: 10;
+      box-shadow: 0px 1px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    .brand-filter {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      margin: 20px;
+    }
+
+    h5 {
+      font-size: 1.25rem;
+    }
+
+    select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      .brand-filter {
+        align-items: center;
+      }
+    }
+
+    .favorite-btn {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease-in-out, visibility 0s 0.3s;
+      border: none;
+      background: none;
+      font-size: 1.8rem;
+      color: #E3342F;
+      position: absolute;
+      top: 0px;
+      right: 0px;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card:hover .favorite-btn {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.3s ease-in-out;
+    }
+
+    .favorite-btn i {
+      opacity: 0.5;
+      transition: opacity 0.3s ease-in-out;
+    }
+
+    .favorite-btn:hover i {
+      opacity: 1;
+      color: #E3342F;
+      transition: opacity 0.3s ease-in, color 0.3s ease-out;
+    }
+
+    .favorite-btn i {
+      transition: color 0.3s ease-in-out, transform 0.3s ease-in-out;
+    }
+
+    .dropdown-toggle {
+      font-size: 1rem;
+      font-weight: 500;
+      border-radius: 8px;
+      padding: 8px 12px;
+      transition: all 0.3s ease;
+    }
+
+    .dropdown-toggle .bi {
+      font-size: 1.2rem;
+    }
+
+    .dropdown-menu {
+      border-radius: 10px;
+      padding: 10px 0;
+      box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .dropdown-item {
+      font-size: 0.95rem;
+      padding: 8px 16px;
+      color: #333;
+      cursor: pointer;
+    }
+
+    .dropdown-item.active {
+      background-color: #F8F9FA !important;
+      color: #E3342F !important;
+    }
+
+    .dropdown-item:hover {
+      background-color: #F8F9FA;
+      color: #E3342F;
+    }
+
+    .dropdown-item.active {
+      background-color: #F8F9FA;
+      padding: 8px 35px;
+      color: #E3342F;
+      position: relative;
+    }
+
+    .dropdown-item.active::before {
+      content: "\2713";
+      font-size: 16px;
+      margin-right: 8px;
+      position: absolute;
+      left: 15px;
+    }
+
+    .size-option {
+      border: 1.5px solid #F8F9FA;
+      padding: 15px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .size-option:hover {
+      border-color: #E3342F;
+      cursor: pointer;
+    }
+
+    .size-option.selected {
+      border-color: #E3342F;
+    }
+
+    .size-label {
+      display: flex;
+      align-items: center;
+    }
+
+    .size-label h6 {
+      font-size: 1.1rem;
+    }
+
+    .size-option {
+      position: relative;
+      padding: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .size-option:hover {
+      border-color: #E3342F;
+    }
+
+    .size-option.selected {
+      border-color: #E3342F;
+      background-color: #FCE8E8;
+    }
+
+    .size-option.selected .checkmark {
+      display: flex;
+    }
+
+    .checkmark.selected {
+      color: #E3342F;
+    }
+
+    #favorite {
+      background-color: #E3342F;
+      border-radius: 100px;
+      width: 80%;
+    }
+
+    #favorite:hover {
+      background-color: #B52F26 !important;
+    }
+
+    .text-danger {
+      color: #E3342F !important;
+    }
+
+    .text-danger:hover {
+      color: #B52F26 !important;
+    }
+
+    .occasion-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    .occasions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .occasion i {
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    .occasion {
+      padding: 10px 21px;
+      border: 1px solid #D3D3D3;
+      border-radius: 50px;
+      background-color: #FFF;
+      color: #2E2E2E;
+      font-size: 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .occasion:hover {
+      background-color: #E3342F;
+      border-color: #E3342F;
+      color: #fff;
+    }
+
+    .occasion.active {
+      background-color: #E3342F;
+      border-color: #E3342F;
+      color: #fff;
+    }
+
+    button:focus,
+    .btn:focus,
+    .btn-close:focus,
+    .form-control:focus {
+      outline: none;
+      box-shadow: none;
+    }
+
+    .form-control:focus {
+      border-color: #E3342F;
+    }
+
+    .modal-dialog {
+      max-width: 70%;
+      margin: 1.75rem auto;
+    }
+
+    @media (max-width: 768px) {
+      .modal-dialog {
+        max-width: 100%;
+      }
+
+      .modal-body {
+        max-height: 70vh;
+        overflow-y: auto;
+      }
+    }
+
+    a {
+      text-decoration: none;
+      color: #fff;
+    }
+
+    a:hover {
+      text-decoration: none;
+      color: #fff;
+    }
+
+    .sidebar {
+      width: 250px;
+      height: 100vh;
+      background: #1c1c1c;
+      color: #fff;
+      position: fixed;
+      top: 0;
+      left: -250px;
+      transition: 0.3s;
+      padding-top: 50px;
+      z-index: 9999;
+    }
+
+    .sidebar.active {
+      left: 0;
+    }
+
+    body {
+      z-index: 1;
+      position: relative;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .sidebar ul li {
+      padding: 15px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .sidebar ul li:hover {
+      background: #E3342F;
+    }
+
+    .sidebar ul li i {
+      margin-left: 10px;
+      margin-right: 15px;
+    }
+
+    .submenu {
+      display: none;
+      padding-left: 20px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .submenu.active {
+      display: block;
+    }
+
+    .close-btn {
+      font-size: 25px;
+      cursor: pointer;
+      background: transparent;
+      padding: 10px;
+      border-radius: 50%;
+      position: absolute;
+      top: 0px;
+      right: 15px;
+      z-index: 10001;
+      transition: all 0.3s ease;
+    }
+
+    .close-btn:hover {
+      color: #E3342F;
+    }
+
+    .toggle-btn {
+      position: absolute;
+      top: 0px;
+      right: 10px;
+      font-size: 30px;
+      cursor: pointer;
+      color: white;
+      padding: 10px 15px;
+      border-radius: 5px;
+      z-index: 10000;
+      transition: all 0.3s ease;
+      opacity: 0.8;
+    }
+
+    .toggle-btn:hover {
+      opacity: 1;
+    }
+
+    .logo {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .logo img {
+      max-width: 90px;
+      height: auto;
+    }
+
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #F8F9FA;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #6E6E6E;
+    }
+
+    @media (max-width: 768px) {
+      .logo img {
+        max-width: 70px;
+        margin-bottom: 55px;
+      }
+    }
+
+    footer {
+      background-color: #F8F9FA;
+      color: #2E2E2E;
+      border-radius: 30px 30px 0 0;
+    }
+
+    footer {
+      font-size: 0.95rem;
+      color: #2E2E2E;
+    }
+
+    h6 {
+      font-size: 1.1rem;
+    }
+
+    footer .text-dark {
+      color: #2E2E2E !important;
+    }
+
+    footer .text-dark:hover {
+      color: #E3342F;
+    }
+
+    footer .social-icon {
+      font-size: 1rem;
+      transition: transform 0.3s, color 0.3s;
+    }
+
+    footer .social-icon:hover {
+      transform: scale(1.1);
+      color: #E3342F !important;
+    }
+
+    footer .list-unstyled li a {
+      transition: color 0.3s;
+    }
+
+    footer .list-unstyled li a:hover {
+      color: #E3342F !important;
+    }
+
+    footer .col-md-2 {
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="col-12" style="background: linear-gradient(135deg, #F8F9FA, #E3342F 50%, #2E2E2E);">
+
+    <div class="logo">
+      <img src="logo.png" alt="">
+    </div>
+
+    <div class="toggle-btn" onclick="toggleSidebar()">
+      <i class="fas fa-bars"></i>
+    </div>
+
+    <div class="sidebar" id="sidebar">
+
+      <div class="close-btn" onclick="toggleSidebar()">
+        <i class="fas fa-times"></i>
+      </div>
+
+      <ul>
+        <li><i class="bi bi-house-door"></i><a href="index.html"><b> Home</b></a></li>
+        <li onclick="toggleMenu('cardsMenu')">
+          <i class="bi bi-card-list"></i><b> Cards </b><i class="fas fa-chevron-down" style="margin-left:auto;"></i>
+        </li>
+
+        <ul id="cardsMenu" class="submenu">
+          <li><i class="bi bi-gift"></i><a href="birthday.html"> Birthday Cards</a></li>
+          <li><i class="bi bi-heart"></i><a href="wedding.html"> Wedding Cards</a></li>
+          <li><i class="bi bi-calendar-heart"></i><a href="anniversary.html"> Anniversary Cards</a></li>
+          <li><i class="bi bi-gem"></i><a href="engagement.html"> Engagement Cards</a></li>
+          <li><i class="bi bi-chat-heart"></i><a href="thank-you.html"> Thank You Cards</a></li>
+          <li><i class="bi bi-mortarboard"></i><a href="graduation.html"> Graduation Cards</a></li>
+          <li><i class="bi bi-heart-fill"></i><a href="valentine.html"> Valentine's Cards</a></li>
+          <li><i class="bi bi-flower1"></i><a href="mother-day.html"> Mother's Day Cards</a></li>
+          <li><i class="bi bi-person"></i><a href="father-day.html"> Father's Day Cards</a></li>
+          <li><i class="bi bi-emoji-frown"></i><a href="sorry.html"> Sorry Cards</a></li>
+        </ul>
+
+        <li><i class="bi bi-info-circle"></i><a href="about-us.html"><b> About Us</b></a></li>
+        <li><i class="bi bi-envelope"></i><a href="contact-us.html"><b> Contact Us</b></a></li>
+      </ul>
+    </div>
+
+    <script>
+      function toggleSidebar() {
+        document.getElementById("sidebar").classList.toggle("active");
+      }
+
+      function toggleMenu(id) {
+        document.getElementById(id).classList.toggle("active");
+      }
+    </script>
+
+    <!-- Banner -->
+
+    <div style="margin-top: -75px;" class="text-center py-5">
+      <h1 style="color: #F2F2F2; font-size: 2.6rem; font-weight: 600;"><b>Father's Day Cards</b></h1>
+      <p id="para" style="color: #F2F2F2; font-weight: 400;">Heartfelt cards to celebrate and honor fathers!</p>
+    </div>
+  </div>
+
+  <div class="occasion-container">
+    <!-- Occasions -->
+    <div class="occasions">
+      <a href="birthday.html">
+        <div class="occasion" data-occasion="birthday"><i class="bi bi-gift"></i>Birthday</div>
+      </a>
+      <a href="wedding.html">
+        <div class="occasion" data-occasion="wedding"><i class="bi bi-heart"></i>Wedding</div>
+      </a>
+      <a href="anniversary.html">
+        <div class="occasion" data-occasion="anniversary"><i class="bi bi-calendar-heart"></i>Anniversary</div>
+        <a href="engagement.html">
+          <div class="occasion" data-occasion="engagement"><i class="bi bi-gem"></i>Engagement</div>
+        </a>
+        <a href="thank-you.html">
+          <div class="occasion" data-occasion="thank-you"><i class="bi bi-chat-heart"></i>Thank You</div>
+        </a>
+        <a href="graduation.html">
+          <div class="occasion" data-occasion="graduation"><i class="bi bi-mortarboard"></i>Graduation</div>
+        </a>
+        <a href="valentine.html">
+          <div class="occasion" data-occasion="valentine"><i class="bi bi-heart-fill"></i>Valentine</div>
+        </a>
+        <a href="mother-day.html">
+          <div class="occasion" data-occasion="mother-day"><i class="bi bi-flower1"></i>Mother's Day</div>
+        </a>
+        <a href="father-day.html">
+          <div class="occasion active" data-occasion="father-day"><i class="bi bi-person"></i>Father's Day</div>
+        </a>
+        <a href="sorry.html">
+          <div class="occasion" data-occasion="sorry"><i class="bi bi-emoji-frown"></i>Sorry</div>
+        </a>
+    </div>
+  </div>
+
+  <div class="container p-3 mb-5">
+    <div class="dropdown">
+      <button style="border: 1.5px solid #E3342F; color: #E3342F; border-radius: 50px;"
+        class="btn dropdown-toggle d-flex align-items-center gap-2 ms-auto" type="button" data-bs-toggle="dropdown">
+        <i class="bi bi-arrow-up-down"></i> Brands</button>
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item active" onclick="filterProducts('all')">All</a></li>
+        <li><a class="dropdown-item" onclick="filterProducts('HallMark')">HallMark</a></li>
+        <li><a class="dropdown-item" onclick="filterProducts('Target')">Target</a></li>
+        <li><a class="dropdown-item" onclick="filterProducts('Papyrus')">Papyrus</a></li>
+        <li><a class="dropdown-item" onclick="filterProducts('Archies')">Archies</a></li>
+        <li><a class="dropdown-item" onclick="filterProducts('LovePop')">LovePop</a></li>
+        <li><a class="dropdown-item" onclick="filterProducts('Shutterfly')">Shutterfly</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container p-3 mt-5">
+    <div class="row">
+      <div class="col-lg-3 col-md-6 col-12 mb-4" id="card" data-brand="HallMark">
+        <div class="card h-100 border-0 position-relative">
+          <div class="sale-badge">15% off</div>
+          <button class="favorite-btn position-absolute" onclick="toggleFavorite()" id="heart-1">
+            <i class="bi bi-heart-fill"></i>
+          </button>
+          <img src="father-day1.avif" class="card card-img-top rounded" alt="image" data-bs-toggle="modal"
+            data-bs-target="#productModal-1">
+          <div class="card-body ps-0">
+            <!-- Rating Section -->
+            <div class="rating mb-2">
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-half"></i>
+              <span class="text-muted ms-1">(4.5)</span>
+            </div>
+            <h5 class="card-title text-start text-muted">Blue Flowers</h5>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal 1 -->
+      <div class="modal fade" id="productModal-1" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg modal-sm-down">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="productModalLabel-1">Blue Flowers</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+              <div class="row">
+                <!-- Image Section -->
+                <div class="col-12 col-md-6 mb-3 mb-md-0">
+                  <img src="father-day1.avif" class="img-fluid rounded card" alt="image">
+                </div>
+                <!-- Details Section -->
+                <div class="col-12 col-md-6">
+                  <h6 class="text-muted mb-2">Father's Day Card</h6>
+                  <h5 class="text-danger"><s>From Rs. 250</s> From Rs. 200</h5>
+                  <p class="mb-2"><strong>Brand:</strong> HallMark</p>
+                  <!-- Size Options -->
+                  <div class="mb-3">
+                    <div class="card-size-section">
+                      <h6 class="mb-3"><strong>Select Card Size:</strong></h6>
+                      <div class="size-option" data-size="standard">
+                        <label class="size-label d-flex align-items-center">
+                          <div class="ms-2">
+                            <h6>Standard (A5)</h6>
+                            <p class="text-muted mb-0">148 x 210mm</p>
+                          </div>
+                          <span class="ms-auto">Rs. 100</span>
+                        </label>
+                      </div>
+                      <div class="size-option" data-size="large">
+                        <label class="size-label d-flex align-items-center">
+                          <div class="ms-2">
+                            <h6>Large (A4)</h6>
+                            <p class="text-muted mb-0">210 x 297mm</p>
+                          </div>
+                          <span class="ms-auto">Rs. 200</span>
+                        </label>
+                      </div>
+                      <div class="size-option" data-size="giant">
+                        <label class="size-label d-flex align-items-center">
+                          <div class="ms-2">
+                            <h6>Giant (A3)</h6>
+                            <p class="text-muted mb-0">420 x 297mm</p>
+                          </div>
+                          <span class="ms-auto">Rs. 250</span>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Special Instructions -->
+                  <div class="mb-3">
+                    <h6 class="mb-3"><strong>Special Instructions:</strong></h6>
+                    <textarea class="form-control" rows="2"
+                      placeholder="Enter any further instructions here"></textarea>
+                  </div>
+                  <!-- Quantity and Add to Cart -->
+                  <div class="d-flex align-items-center">
+                    <button style="font-weight: bold; width: 30px; height: 40px;"
+                      class="btn border-0 text-danger mt-2 me-2" onclick="decrementQuantity(1)">-</button>
+                    <span style="font-size: 1.2rem; min-width: 20px; text-align: center;" id="quantity-1"
+                      class="mx-3">1</span>
+                    <button style="font-weight: bold; width: 30px; height: 40px;"
+                      class="btn border-0 text-danger mt-2 me-4" onclick="incrementQuantity(1)">+</button>
+                    <button style="background:#E3342F" id="favorite" onclick="select()"
+                      class="btn text-white mt-2 p-2 text-centre">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+
+      <div class="col-lg-3 col-md-6 col-12 mb-4" id="card" data-brand="Target">
+        <div class="card h-100 border-0 position-relative">
+          <div class="sale-badge">15% off</div>
+          <button class="favorite-btn position-absolute" onclick="toggleFavorite()" id="heart-2">
+            <i class="bi bi-heart-fill"></i>
+          </button>
+          <img src="father-day2.avif" class="card card-img-top rounded" alt="image" data-bs-toggle="modal"
+            data-bs-target="#productModal-2">
+          <div class="card-body ps-0">
+            <!-- Rating Section -->
+            <div class="rating mb-2">
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-half"></i>
+              <i style="color: #E3342F;" class="bi bi-star"></i>
+              <span class="text-muted ms-1">(3.5)</span>
+            </div>
+            <h5 class="card-title text-start text-muted">Hero Dad</h5>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal 2 -->
+      <div class="modal fade" id="productModal-2" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg modal-sm-down">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="productModalLabel-2">Love Frame</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+              <div class="row">
+                <!-- Image Section -->
+                <div class="col-12 col-md-6 mb-3 mb-md-0">
+                  <img src="father-day2.avif" class="img-fluid rounded card" alt="image">
+                </div>
+                <!-- Details Section -->
+                <div class="col-12 col-md-6">
+                  <h6 class="text-muted mb-2">Father's Day Card</h6>
+                  <h5 class="text-danger"><s>From Rs. 250</s> From Rs. 200</h5>
+                  <p class="mb-2"><strong>Brand:</strong> Target</p>
+                  <!-- Size Options -->
+                  <div class="mb-3">
+                    <div class="card-size-section">
+                      <h6 class="mb-3"><strong>Select Card Size:</strong></h6>
+                      <div class="size-option" data-size="standard">
+                        <label class="size-label d-flex align-items-center">
+                          <div class="ms-2">
+                            <h6>Standard (A5)</h6>
+                            <p class="text-muted mb-0">148 x 210mm</p>
+                          </div>
+                          <span class="ms-auto">Rs. 100</span>
+                        </label>
+                      </div>
+                      <div class="size-option" data-size="large">
+                        <label class="size-label d-flex align-items-center">
+                          <div class="ms-2">
+                            <h6>Large (A4)</h6>
+                            <p class="text-muted mb-0">210 x 297mm</p>
+                          </div>
+                          <span class="ms-auto">Rs. 200</span>
+                        </label>
+                      </div>
+                      <div class="size-option" data-size="giant">
+                        <label class="size-label d-flex align-items-center">
+                          <div class="ms-2">
+                            <h6>Giant (A3)</h6>
+                            <p class="text-muted mb-0">420 x 297mm</p>
+                          </div>
+                          <span class="ms-auto">Rs. 250</span>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Special Instructions -->
+                  <div class="mb-3">
+                    <h6 class="mb-3"><strong>Special Instructions:</strong></h6>
+                    <textarea class="form-control" rows="2"
+                      placeholder="Enter any further instructions here"></textarea>
+                  </div>
+                  <!-- Quantity and Add to Cart -->
+                  <div class="d-flex align-items-center">
+                    <button style="font-weight: bold; width: 30px; height: 40px;"
+                      class="btn border-0 text-danger mt-2 me-2" onclick="decrementQuantity(2)">-</button>
+                    <span style="font-size: 1.2rem; min-width: 20px; text-align: center;" id="quantity-2"
+                      class="mx-3">1</span>
+                    <button style="font-weight: bold; width: 30px; height: 40px;"
+                      class="btn border-0 text-danger mt-2 me-4" onclick="incrementQuantity(2)">+</button>
+                    <button style="background:#E3342F" id="favorite" onclick="select()"
+                      class="btn text-white mt-2 p-2 text-centre">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6 col-12 mb-4" id="card" data-brand="Papyrus">
+        <div class="card h-100 border-0 position-relative">
+          <div class="sale-badge">15% off</div>
+          <button class="favorite-btn position-absolute" onclick="toggleFavorite()" id="heart-2">
+            <i class="bi bi-heart-fill"></i>
+          </button>
+          <img src="father-day3.avif" class="card card-img-top rounded" alt="image" data-bs-toggle="modal"
+            data-bs-target="#productModal-3">
+          <div class="card-body ps-0">
+            <!-- Rating Section -->
+            <div class="rating mb-2">
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star"></i>
+              <span class="text-muted ms-1">(4)</span>
+            </div>
+            <h5 class="card-title text-start text-muted">Relax and Enjoy</h5>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal 3 -->
+      <div class="modal fade" id="productModal-3" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg modal-sm-down">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="productModalLabel-3">I Give You My Heart</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+              <div class="row">
+                <!-- Image Section -->
+                <div class="col-12 col-md-6 mb-3 mb-md-0">
+                  <img src="father-day3.avif" class="img-fluid rounded card" alt="image">
+                </div>
+                <!-- Details Section -->
+                <div class="col-12 col-md-6">
+                  <h6 class="text-muted mb-2">Father's Day Card</h6>
+                  <h5 class="text-danger"><s>From Rs. 250</s> From Rs. 200</h5>
+                  <p class="mb-2"><strong>Brand:</strong> Papyrus</p>
+                  <!-- Size Options -->
+                  <div class="mb-3">
+                    <div class="card-size-section">
+                      <h6 class="mb-3"><strong>Select Card Size:</strong></h6>
+                      <div class="size-option" data-size="standard">
+                        <label class="size-label d-flex align-items-center">
+                          <div class="ms-2">
+                            <h6>Standard (A5)</h6>
+                            <p class="text-muted mb-0">148 x 210mm</p>
+                          </div>
+                          <span class="ms-auto">Rs. 100</span>
+                        </label>
+                      </div>
+                      <div class="size-option" data-size="large">
+                        <label class="size-label d-flex align-items-center">
+                          <div class="ms-2">
+                            <h6>Large (A4)</h6>
+                            <p class="text-muted mb-0">210 x 297mm</p>
+                          </div>
+                          <span class="ms-auto">Rs. 200</span>
+                        </label>
+                      </div>
+                      <div class="size-option" data-size="giant">
+                        <label class="size-label d-flex align-items-center">
+                          <div class="ms-2">
+                            <h6>Giant (A3)</h6>
+                            <p class="text-muted mb-0">420 x 297mm</p>
+                          </div>
+                          <span class="ms-auto">Rs. 250</span>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Special Instructions -->
+                  <div class="mb-3">
+                    <h6 class="mb-3"><strong>Special Instructions:</strong></h6>
+                    <textarea class="form-control" rows="2"
+                      placeholder="Enter any further instructions here"></textarea>
+                  </div>
+                  <!-- Quantity and Add to Cart -->
+                  <div class="d-flex align-items-center">
+                    <button style="font-weight: bold; width: 30px; height: 40px;"
+                      class="btn border-0 text-danger mt-2 me-2" onclick="decrementQuantity(3)">-</button>
+                    <span style="font-size: 1.2rem; min-width: 20px; text-align: center;" id="quantity-3"
+                      class="mx-3">1</span>
+                    <button style="font-weight: bold; width: 30px; height: 40px;"
+                      class="btn border-0 text-danger mt-2 me-4" onclick="incrementQuantity(3)">+</button>
+                    <button style="background:#E3342F" id="favorite" onclick="select()"
+                      class="btn text-white mt-2 p-2 text-centre">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 col-12 mb-4" id="card" data-brand="Archies">
+        <div class="card h-100 border-0 position-relative">
+          <div class="sale-badge">15% off</div>
+          <button class="favorite-btn position-absolute" onclick="toggleFavorite()" id="heart-2">
+            <i class="bi bi-heart-fill"></i>
+          </button>
+          <img src="father-day4.avif" class="card card-img-top rounded" alt="image" data-bs-toggle="modal"
+            data-bs-target="#productModal-4">
+          <div class="card-body ps-0">
+            <!-- Rating Section -->
+            <div class="rating mb-2">
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <span class="text-muted ms-1">(5)</span>
+            </div>
+            <h5 class="card-title text-start text-muted">Your Little Girl</h5>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal 4 -->
+      <div class="modal fade" id="productModal-4" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg modal-sm-down">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="productModalLabel-4">Sweet Heart Cakes</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+              <div class="row">
+                <!-- Image Section -->
+                <div class="col-12 col-md-6 mb-3 mb-md-0">
+                  <img src="father-day4.avif" class="img-fluid rounded card" alt="image">
+                </div>
+                <!-- Details Section -->
+                <div class="col-12 col-md-6">
+                  <h6 class="text-muted mb-2">Father's Day Card</h6>
+                  <h5 class="text-danger"><s>From Rs. 250</s> From Rs. 200</h5>
+                  <p class="mb-2"><strong>Brand:</strong> Archies</p>
+                  <!-- Size Options -->
+                  <div class="mb-3">
+                    <div class="card-size-section">
+                      <h6 class="mb-3"><strong>Select Card Size:</strong></h6>
+                      <div class="size-option" data-size="standard">
+                        <label class="size-label d-flex align-items-center">
+                          <div class="ms-2">
+                            <h6>Standard (A5)</h6>
+                            <p class="text-muted mb-0">148 x 210mm</p>
+                          </div>
+                          <span class="ms-auto">Rs. 100</span>
+                        </label>
+                      </div>
+                      <div class="size-option" data-size="large">
+                        <label class="size-label d-flex align-items-center">
+                          <div class="ms-2">
+                            <h6>Large (A4)</h6>
+                            <p class="text-muted mb-0">210 x 297mm</p>
+                          </div>
+                          <span class="ms-auto">Rs. 200</span>
+                        </label>
+                      </div>
+                      <div class="size-option" data-size="giant">
+                        <label class="size-label d-flex align-items-center">
+                          <div class="ms-2">
+                            <h6>Giant (A3)</h6>
+                            <p class="text-muted mb-0">420 x 297mm</p>
+                          </div>
+                          <span class="ms-auto">Rs. 250</span>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Special Instructions -->
+                  <div class="mb-3">
+                    <h6 class="mb-3"><strong>Special Instructions:</strong></h6>
+                    <textarea class="form-control" rows="2"
+                      placeholder="Enter any further instructions here"></textarea>
+                  </div>
+                  <!-- Quantity and Add to Cart -->
+                  <div class="d-flex align-items-center">
+                    <button style="font-weight: bold; width: 30px; height: 40px;"
+                      class="btn border-0 text-danger mt-2 me-2" onclick="decrementQuantity(4)">-</button>
+                    <span style="font-size: 1.2rem; min-width: 20px; text-align: center;" id="quantity-4"
+                      class="mx-3">1</span>
+                    <button style="font-weight: bold; width: 30px; height: 40px;"
+                      class="btn border-0 text-danger mt-2 me-4" onclick="incrementQuantity(4)">+</button>
+                    <button style="background:#E3342F" id="favorite" onclick="select()"
+                      class="btn text-white mt-2 p-2 text-centre">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6 col-12 mb-4" id="card" data-brand="LovePop">
+        <div class="card h-100 border-0 position-relative">
+          <div class="sale-badge">15% off</div>
+          <button class="favorite-btn position-absolute" onclick="toggleFavorite()" id="heart-2">
+            <i class="bi bi-heart-fill"></i>
+          </button>
+          <img src="father-day5.avif" class="card-img-top rounded" alt="image" data-bs-toggle="modal"
+            data-bs-target="#productModal-5">
+          <div class="card-body ps-0">
+            <!-- Rating Section -->
+            <div class="rating mb-2">
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <span class="text-muted ms-1">(5)</span>
+            </div>
+            <h5 class="card-title text-start text-muted">Marble Sparkle</h5>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal 5 -->
+      <div class="modal fade" id="productModal-5" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg modal-sm-down">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="productModalLabel-5">Cherries and Bows</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+              <div class="row">
+                <!-- Image Section -->
+                <div class="col-12 col-md-6 mb-3 mb-md-0">
+                  <img src="father-day5.avif" class="img-fluid rounded card" alt="image">
+                </div>
+                <!-- Details Section -->
+                <div class="col-12 col-md-6">
+                  <h6 class="text-muted mb-2">Father's Day Card</h6>
+                  <h5 class="text-danger"><s>From Rs. 250</s> From Rs. 200</h5>
+                  <p class="mb-2"><strong>Brand:</strong> LovePop</p>
+                  <!-- Size Options -->
+                  <div class="mb-3">
+                    <div class="card-size-section">
+                      <h6 class="mb-3"><strong>Select Card Size:</strong></h6>
+                      <div class="size-option" data-size="standard">
+                        <label class="size-label d-flex align-items-center">
+                          <div class="ms-2">
+                            <h6>Standard (A5)</h6>
+                            <p class="text-muted mb-0">148 x 210mm</p>
+                          </div>
+                          <span class="ms-auto">Rs. 100</span>
+                        </label>
+                      </div>
+                      <div class="size-option" data-size="large">
+                        <label class="size-label d-flex align-items-center">
+                          <div class="ms-2">
+                            <h6>Large (A4)</h6>
+                            <p class="text-muted mb-0">210 x 297mm</p>
+                          </div>
+                          <span class="ms-auto">Rs. 200</span>
+                        </label>
+                      </div>
+                      <div class="size-option" data-size="giant">
+                        <label class="size-label d-flex align-items-center">
+                          <div class="ms-2">
+                            <h6>Giant (A3)</h6>
+                            <p class="text-muted mb-0">420 x 297mm</p>
+                          </div>
+                          <span class="ms-auto">Rs. 250</span>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Special Instructions -->
+                  <div class="mb-3">
+                    <h6 class="mb-3"><strong>Special Instructions:</strong></h6>
+                    <textarea class="form-control" rows="2"
+                      placeholder="Enter any further instructions here"></textarea>
+                  </div>
+                  <!-- Quantity and Add to Cart -->
+                  <div class="d-flex align-items-center">
+                    <button style="font-weight: bold; width: 30px; height: 40px;"
+                      class="btn border-0 text-danger mt-2 me-2" onclick="decrementQuantity(5)">-</button>
+                    <span style="font-size: 1.2rem; min-width: 20px; text-align: center;" id="quantity-5"
+                      class="mx-3">1</span>
+                    <button style="font-weight: bold; width: 30px; height: 40px;"
+                      class="btn border-0 text-danger mt-2 me-4" onclick="incrementQuantity(5)">+</button>
+                    <button style="background:#E3342F" id="favorite" onclick="select()"
+                      class="btn text-white mt-2 p-2 text-centre">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6 col-12 mb-4" id="card" data-brand="Shutterfly">
+        <div class="card h-100 border-0 position-relative">
+          <div class="sale-badge">15% off</div>
+          <button class="favorite-btn position-absolute" onclick="toggleFavorite()" id="heart-2">
+            <i class="bi bi-heart-fill"></i>
+          </button>
+          <img src="father-day6.avif" class="card card-img-top rounded" alt="image" data-bs-toggle="modal"
+            data-bs-target="#productModal-6">
+          <div class="card-body ps-0">
+            <!-- Rating Section -->
+            <div class="rating mb-2">
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star"></i>
+              <i style="color: #E3342F;" class="bi bi-star"></i>
+              <span class="text-muted ms-1">(3)</span>
+            </div>
+            <h5 class="card-title text-start text-muted">All About You</h5>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal 6 -->
+      <div class="modal fade" id="productModal-6" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg modal-sm-down">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="productModalLabel-6">All About You</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+              <div class="row">
+                <!-- Image Section -->
+                <div class="col-12 col-md-6 mb-3 mb-md-0">
+                  <img src="father-day6.avif" class="img-fluid rounded card" alt="image">
+                </div>
+                <!-- Details Section -->
+                <div class="col-12 col-md-6">
+                  <h6 class="text-muted mb-2">Father's Day Card</h6>
+                  <h5 class="text-danger"><s>From Rs. 250</s> From Rs. 200</h5>
+                  <p class="mb-2"><strong>Brand:</strong> Shutterfly</p>
+                  <!-- Size Options -->
+                  <div class="mb-3">
+                    <div class="card-size-section">
+                      <h6 class="mb-3"><strong>Select Card Size:</strong></h6>
+                      <div class="size-option" data-size="standard">
+                        <label class="size-label d-flex align-items-center">
+                          <div class="ms-2">
+                            <h6>Standard (A5)</h6>
+                            <p class="text-muted mb-0">148 x 210mm</p>
+                          </div>
+                          <span class="ms-auto">Rs. 100</span>
+                        </label>
+                      </div>
+                      <div class="size-option" data-size="large">
+                        <label class="size-label d-flex align-items-center">
+                          <div class="ms-2">
+                            <h6>Large (A4)</h6>
+                            <p class="text-muted mb-0">210 x 297mm</p>
+                          </div>
+                          <span class="ms-auto">Rs. 200</span>
+                        </label>
+                      </div>
+                      <div class="size-option" data-size="giant">
+                        <label class="size-label d-flex align-items-center">
+                          <div class="ms-2">
+                            <h6>Giant (A3)</h6>
+                            <p class="text-muted mb-0">420 x 297mm</p>
+                          </div>
+                          <span class="ms-auto">Rs. 250</span>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Special Instructions -->
+                  <div class="mb-3">
+                    <h6 class="mb-3"><strong>Special Instructions:</strong></h6>
+                    <textarea class="form-control" rows="2"
+                      placeholder="Enter any further instructions here"></textarea>
+                  </div>
+                  <!-- Quantity and Add to Cart -->
+                  <div class="d-flex align-items-center">
+                    <button style="font-weight: bold; width: 30px; height: 40px;"
+                      class="btn border-0 text-danger mt-2 me-2" onclick="decrementQuantity(6)">-</button>
+                    <span style="font-size: 1.2rem; min-width: 20px; text-align: center;" id="quantity-6"
+                      class="mx-3">1</span>
+                    <button style="font-weight: bold; width: 30px; height: 40px;"
+                      class="btn border-0 text-danger mt-2 me-4" onclick="incrementQuantity(6)">+</button>
+                    <button style="background:#E3342F" id="favorite" onclick="select()"
+                      class="btn text-white mt-2 p-2 text-centre">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6 col-12 mb-4" id="card" data-brand="HallMark">
+        <div class="card h-100 border-0 position-relative">
+          <div class="sale-badge">15% off</div>
+          <button class="favorite-btn position-absolute" onclick="toggleFavorite()" id="heart-2">
+            <i class="bi bi-heart-fill"></i>
+          </button>
+          <img src="father-day7.avif" class="card card-img-top rounded" alt="image" data-bs-toggle="modal"
+            data-bs-target="#productModal-7">
+          <div class="card-body ps-0">
+            <!-- Rating Section -->
+            <div class="rating mb-2">
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-half"></i>
+              <span class="text-muted ms-1">(4.5)</span>
+            </div>
+            <h5 class="card-title text-start text-muted">Purhell Fathers Day</h5>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal 7 -->
+      <div class="modal fade" id="productModal-7" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg modal-sm-down">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="productModalLabel-7">Purhell Fathers Day</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+              <div class="row">
+                <!-- Image Section -->
+                <div class="col-12 col-md-6 mb-3 mb-md-0">
+                  <img src="father-day7.avif" class="img-fluid rounded card" alt="image">
+                </div>
+                <!-- Details Section -->
+                <div class="col-12 col-md-6">
+                  <h6 class="text-muted mb-2">Father's Day Card</h6>
+                  <h5 class="text-danger"><s>From Rs. 250</s> From Rs. 200</h5>
+                  <p class="mb-2"><strong>Brand:</strong> HallMark</p>
+                  <!-- Size Options -->
+                  <div class="mb-3">
+                    <div class="card-size-section">
+                      <h6 class="mb-3"><strong>Select Card Size:</strong></h6>
+                      <div class="size-option" data-size="standard">
+                        <label class="size-label d-flex align-items-center">
+                          <div class="ms-2">
+                            <h6>Standard (A5)</h6>
+                            <p class="text-muted mb-0">148 x 210mm</p>
+                          </div>
+                          <span class="ms-auto">Rs. 100</span>
+                        </label>
+                      </div>
+                      <div class="size-option" data-size="large">
+                        <label class="size-label d-flex align-items-center">
+                          <div class="ms-2">
+                            <h6>Large (A4)</h6>
+                            <p class="text-muted mb-0">210 x 297mm</p>
+                          </div>
+                          <span class="ms-auto">Rs. 200</span>
+                        </label>
+                      </div>
+                      <div class="size-option" data-size="giant">
+                        <label class="size-label d-flex align-items-center">
+                          <div class="ms-2">
+                            <h6>Giant (A3)</h6>
+                            <p class="text-muted mb-0">420 x 297mm</p>
+                          </div>
+                          <span class="ms-auto">Rs. 250</span>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Special Instructions -->
+                  <div class="mb-3">
+                    <h6 class="mb-3"><strong>Special Instructions:</strong></h6>
+                    <textarea class="form-control" rows="2"
+                      placeholder="Enter any further instructions here"></textarea>
+                  </div>
+                  <!-- Quantity and Add to Cart -->
+                  <div class="d-flex align-items-center">
+                    <button style="font-weight: bold; width: 30px; height: 40px;"
+                      class="btn border-0 text-danger mt-2 me-2" onclick="decrementQuantity(7)">-</button>
+                    <span style="font-size: 1.2rem; min-width: 20px; text-align: center;" id="quantity-7"
+                      class="mx-3">1</span>
+                    <button style="font-weight: bold; width: 30px; height: 40px;"
+                      class="btn border-0 text-danger mt-2 me-4" onclick="incrementQuantity(7)">+</button>
+                    <button style="background:#E3342F" id="favorite" onclick="select()"
+                      class="btn text-white mt-2 p-2 text-centre">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6 col-12 mb-4" id="card" data-brand="Target">
+        <div class="card h-100 border-0 position-relative">
+          <div class="sale-badge">15% off</div>
+          <button class="favorite-btn position-absolute" onclick="toggleFavorite()" id="heart-2">
+            <i class="bi bi-heart-fill"></i>
+          </button>
+          <img src="father-day8.avif" class="card card-img-top rounded" alt="image" data-bs-toggle="modal"
+            data-bs-target="#productModal-8">
+          <div class="card-body ps-0">
+            <!-- Rating Section -->
+            <div class="rating mb-2">
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-half"></i>
+              <i style="color: #E3342F;" class="bi bi-star"></i>
+              <span class="text-muted ms-1">(3.5)</span>
+            </div>
+            <h5 class="card-title text-start text-muted">Full of Colors</h5>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal 8 -->
+      <div class="modal fade" id="productModal-8" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg modal-sm-down">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="productModalLabel-8">Full of Colors</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+              <div class="row">
+                <!-- Image Section -->
+                <div class="col-12 col-md-6 mb-3 mb-md-0">
+                  <img src="father-day8.avif" class="img-fluid rounded card" alt="image">
+                </div>
+                <!-- Details Section -->
+                <div class="col-12 col-md-6">
+                  <h6 class="text-muted mb-2">Father's Day Card</h6>
+                  <h5 class="text-danger"><s>From Rs. 250</s> From Rs. 200</h5>
+                  <p class="mb-2"><strong>Brand:</strong> Target</p>
+                  <!-- Size Options -->
+                  <div class="mb-3">
+                    <div class="card-size-section">
+                      <h6 class="mb-3"><strong>Select Card Size:</strong></h6>
+                      <div class="size-option" data-size="standard">
+                        <label class="size-label d-flex align-items-center">
+                          <div class="ms-2">
+                            <h6>Standard (A5)</h6>
+                            <p class="text-muted mb-0">148 x 210mm</p>
+                          </div>
+                          <span class="ms-auto">Rs. 100</span>
+                        </label>
+                      </div>
+                      <div class="size-option" data-size="large">
+                        <label class="size-label d-flex align-items-center">
+                          <div class="ms-2">
+                            <h6>Large (A4)</h6>
+                            <p class="text-muted mb-0">210 x 297mm</p>
+                          </div>
+                          <span class="ms-auto">Rs. 200</span>
+                        </label>
+                      </div>
+                      <div class="size-option" data-size="giant">
+                        <label class="size-label d-flex align-items-center">
+                          <div class="ms-2">
+                            <h6>Giant (A3)</h6>
+                            <p class="text-muted mb-0">420 x 297mm</p>
+                          </div>
+                          <span class="ms-auto">Rs. 250</span>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Special Instructions -->
+                  <div class="mb-3">
+                    <h6 class="mb-3"><strong>Special Instructions:</strong></h6>
+                    <textarea class="form-control" rows="2"
+                      placeholder="Enter any further instructions here"></textarea>
+                  </div>
+                  <!-- Quantity and Add to Cart -->
+                  <div class="d-flex align-items-center">
+                    <button style="font-weight: bold; width: 30px; height: 40px;"
+                      class="btn border-0 text-danger mt-2 me-2" onclick="decrementQuantity(8)">-</button>
+                    <span style="font-size: 1.2rem; min-width: 20px; text-align: center;" id="quantity-8"
+                      class="mx-3">1</span>
+                    <button style="font-weight: bold; width: 30px; height: 40px;"
+                      class="btn border-0 text-danger mt-2 me-4" onclick="incrementQuantity(8)">+</button>
+                    <button style="background:#E3342F" id="favorite" onclick="select()"
+                      class="btn text-white mt-2 p-2 text-centre">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6 col-12 mb-4" id="card" data-brand="Papyrus">
+        <div class="card h-100 border-0 position-relative">
+          <div class="sale-badge">15% off</div>
+          <button class="favorite-btn position-absolute" onclick="toggleFavorite()" id="heart-2">
+            <i class="bi bi-heart-fill"></i>
+          </button>
+          <img src="father-day9.avif" class="card card-img-top rounded" alt="image" data-bs-toggle="modal"
+            data-bs-target="#productModal-9">
+          <div class="card-body ps-0">
+            <!-- Rating Section -->
+            <div class="rating mb-2">
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-half"></i>
+              <span class="text-muted ms-1">(4.5)</span>
+            </div>
+            <h5 class="card-title text-start text-muted">Dolphin Father's Day</h5>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal 9 -->
+      <div class="modal fade" id="productModal-9" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg modal-sm-down">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="productModalLabel-9">Dolphin Father's Day</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+              <div class="row">
+                <!-- Image Section -->
+                <div class="col-12 col-md-6 mb-3 mb-md-0">
+                  <img src="father-day9.avif" class="img-fluid rounded card" alt="Shine On image">
+                </div>
+                <!-- Details Section -->
+                <div class="col-12 col-md-6">
+                  <h6 class="text-muted mb-2">Father's Day Card</h6>
+                  <h5 class="text-danger"><s>From Rs. 250</s> From Rs. 200</h5>
+                  <p class="mb-2"><strong>Brand:</strong> Papyrus</p>
+                  <!-- Size Options -->
+                  <div class="mb-3">
+                    <div class="card-size-section">
+                      <h6 class="mb-3"><strong>Select Card Size:</strong></h6>
+                      <div class="size-option" data-size="standard">
+                        <label class="size-label d-flex align-items-center">
+                          <div class="ms-2">
+                            <h6>Standard (A5)</h6>
+                            <p class="text-muted mb-0">148 x 210mm</p>
+                          </div>
+                          <span class="ms-auto">Rs. 100</span>
+                        </label>
+                      </div>
+                      <div class="size-option" data-size="large">
+                        <label class="size-label d-flex align-items-center">
+                          <div class="ms-2">
+                            <h6>Large (A4)</h6>
+                            <p class="text-muted mb-0">210 x 297mm</p>
+                          </div>
+                          <span class="ms-auto">Rs. 200</span>
+                        </label>
+                      </div>
+                      <div class="size-option" data-size="giant">
+                        <label class="size-label d-flex align-items-center">
+                          <div class="ms-2">
+                            <h6>Giant (A3)</h6>
+                            <p class="text-muted mb-0">420 x 297mm</p>
+                          </div>
+                          <span class="ms-auto">Rs. 250</span>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Special Instructions -->
+                  <div class="mb-3">
+                    <h6 class="mb-3"><strong>Special Instructions:</strong></h6>
+                    <textarea class="form-control" rows="2"
+                      placeholder="Enter any further instructions here"></textarea>
+                  </div>
+                  <!-- Quantity and Add to Cart -->
+                  <div class="d-flex align-items-center">
+                    <button style="font-weight: bold; width: 30px; height: 40px;"
+                      class="btn border-0 text-danger mt-2 me-2" onclick="decrementQuantity(9)">-</button>
+                    <span style="font-size: 1.2rem; min-width: 20px; text-align: center;" id="quantity-9"
+                      class="mx-3">1</span>
+                    <button style="font-weight: bold; width: 30px; height: 40px;"
+                      class="btn border-0 text-danger mt-2 me-4" onclick="incrementQuantity(9)">+</button>
+                    <button style="background:#E3342F" id="favorite" onclick="select()"
+                      class="btn text-white mt-2 p-2 text-centre">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6 col-12 mb-4" id="card" data-brand="Archies">
+        <div class="card h-100 border-0 position-relative">
+          <div class="sale-badge">15% off</div>
+          <button class="favorite-btn position-absolute" onclick="toggleFavorite()" id="heart-2">
+            <i class="bi bi-heart-fill"></i>
+          </button>
+          <img src="father-day10.avif" class="card card-img-top rounded" alt="image" data-bs-toggle="modal"
+            data-bs-target="#productModal-10">
+          <div class="card-body ps-0">
+            <!-- Rating Section -->
+            <div class="rating mb-2">
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-half"></i>
+              <i style="color: #E3342F;" class="bi bi-star"></i>
+              <span class="text-muted ms-1">(3.5)</span>
+            </div>
+            <h5 class="card-title text-start text-muted">Dad Who Can Fix</h5>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal 10 -->
+      <div class="modal fade" id="productModal-10" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg modal-sm-down">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="productModalLabel-10">Dad Who Can Fix</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+              <div class="row">
+                <!-- Image Section -->
+                <div class="col-12 col-md-6 mb-3 mb-md-0">
+                  <img src="father-day10.avif" class="img-fluid rounded card" alt="image">
+                </div>
+                <!-- Details Section -->
+                <div class="col-12 col-md-6">
+                  <h6 class="text-muted mb-2">Father's Day Card</h6>
+                  <h5 class="text-danger"><s>From Rs. 250</s> From Rs. 200</h5>
+                  <p class="mb-2"><strong>Brand:</strong> Archies</p>
+                  <!-- Size Options -->
+                  <div class="mb-3">
+                    <div class="card-size-section">
+                      <h6 class="mb-3"><strong>Select Card Size:</strong></h6>
+                      <div class="size-option" data-size="standard">
+                        <label class="size-label d-flex align-items-center">
+                          <div class="ms-2">
+                            <h6>Standard (A5)</h6>
+                            <p class="text-muted mb-0">148 x 210mm</p>
+                          </div>
+                          <span class="ms-auto">Rs. 100</span>
+                        </label>
+                      </div>
+                      <div class="size-option" data-size="large">
+                        <label class="size-label d-flex align-items-center">
+                          <div class="ms-2">
+                            <h6>Large (A4)</h6>
+                            <p class="text-muted mb-0">210 x 297mm</p>
+                          </div>
+                          <span class="ms-auto">Rs. 200</span>
+                        </label>
+                      </div>
+                      <div class="size-option" data-size="giant">
+                        <label class="size-label d-flex align-items-center">
+                          <div class="ms-2">
+                            <h6>Giant (A3)</h6>
+                            <p class="text-muted mb-0">420 x 297mm</p>
+                          </div>
+                          <span class="ms-auto">Rs. 250</span>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Special Instructions -->
+                  <div class="mb-3">
+                    <h6 class="mb-3"><strong>Special Instructions:</strong></h6>
+                    <textarea class="form-control" rows="2"
+                      placeholder="Enter any further instructions here"></textarea>
+                  </div>
+                  <!-- Quantity and Add to Cart -->
+                  <div class="d-flex align-items-center">
+                    <button style="font-weight: bold; width: 30px; height: 40px;"
+                      class="btn border-0 text-danger mt-2 me-2" onclick="decrementQuantity(10)">-</button>
+                    <span style="font-size: 1.2rem; min-width: 20px; text-align: center;" id="quantity-10"
+                      class="mx-3">1</span>
+                    <button style="font-weight: bold; width: 30px; height: 40px;"
+                      class="btn border-0 text-danger mt-2 me-4" onclick="incrementQuantity(10)">+</button>
+                    <button style="background:#E3342F" id="favorite" onclick="select()"
+                      class="btn text-white mt-2 p-2 text-centre">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6 col-12 mb-4" id="card" data-brand="LovePop">
+        <div class="card h-100 border-0 position-relative">
+          <div class="sale-badge">15% off</div>
+          <button class="favorite-btn position-absolute" onclick="toggleFavorite()" id="heart-2">
+            <i class="bi bi-heart-fill"></i>
+          </button>
+          <img src="father-day11.avif" class="card card-img-top rounded" alt="image" data-bs-toggle="modal"
+            data-bs-target="#productModal-11">
+          <div class="card-body ps-0">
+            <div class="rating mb-2">
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <span class="text-muted ms-1">(5)</span>
+            </div>
+            <h5 class="card-title text-start text-muted">Made Us All Smile</h5>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal 11 -->
+      <div class="modal fade" id="productModal-11" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg modal-sm-down">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="productModalLabel-11">Made Us All Smile</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+              <div class="row">
+                <!-- Image Section -->
+                <div class="col-12 col-md-6 mb-3 mb-md-0">
+                  <img src="father-day11.avif" class="img-fluid rounded card" alt="image">
+                </div>
+                <!-- Details Section -->
+                <div class="col-12 col-md-6">
+                  <h6 class="text-muted mb-2">Father's Day Card</h6>
+                  <h5 class="text-danger"><s>From Rs. 250</s> From Rs. 200</h5>
+                  <p class="mb-2"><strong>Brand:</strong> LovePop</p>
+                  <!-- Size Options -->
+                  <div class="mb-3">
+                    <div class="card-size-section">
+                      <h6 class="mb-3"><strong>Select Card Size:</strong></h6>
+                      <div class="size-option" data-size="standard">
+                        <label class="size-label d-flex align-items-center">
+                          <div class="ms-2">
+                            <h6>Standard (A5)</h6>
+                            <p class="text-muted mb-0">148 x 210mm</p>
+                          </div>
+                          <span class="ms-auto">Rs. 100</span>
+                        </label>
+                      </div>
+                      <div class="size-option" data-size="large">
+                        <label class="size-label d-flex align-items-center">
+                          <div class="ms-2">
+                            <h6>Large (A4)</h6>
+                            <p class="text-muted mb-0">210 x 297mm</p>
+                          </div>
+                          <span class="ms-auto">Rs. 200</span>
+                        </label>
+                      </div>
+                      <div class="size-option" data-size="giant">
+                        <label class="size-label d-flex align-items-center">
+                          <div class="ms-2">
+                            <h6>Giant (A3)</h6>
+                            <p class="text-muted mb-0">420 x 297mm</p>
+                          </div>
+                          <span class="ms-auto">Rs. 250</span>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Special Instructions -->
+                  <div class="mb-3">
+                    <h6 class="mb-3"><strong>Special Instructions:</strong></h6>
+                    <textarea class="form-control" rows="2"
+                      placeholder="Enter any further instructions here"></textarea>
+                  </div>
+                  <!-- Quantity and Add to Cart -->
+                  <div class="d-flex align-items-center">
+                    <button style="font-weight: bold; width: 30px; height: 40px;"
+                      class="btn border-0 text-danger mt-2 me-2" onclick="decrementQuantity(11)">-</button>
+                    <span style="font-size: 1.2rem; min-width: 20px; text-align: center;" id="quantity-11"
+                      class="mx-3">1</span>
+                    <button style="font-weight: bold; width: 30px; height: 40px;"
+                      class="btn border-0 text-danger mt-2 me-4" onclick="incrementQuantity(11)">+</button>
+                    <button style="background:#E3342F" id="favorite" onclick="select()"
+                      class="btn text-white mt-2 p-2 text-centre">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6 col-12 mb-4" id="card" data-brand="Shutterfly">
+        <div class="card h-100 border-0 position-relative">
+          <div class="sale-badge">15% off</div>
+          <button class="favorite-btn position-absolute" onclick="toggleFavorite()" id="heart-2">
+            <i class="bi bi-heart-fill"></i>
+          </button>
+          <img src="father-day12.avif" class="card card-img-top rounded" alt="image" data-bs-toggle="modal"
+            data-bs-target="#productModal-12">
+          <div class="card-body ps-0">
+            <!-- Rating Section -->
+            <div class="rating mb-2">
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star"></i>
+              <span class="text-muted ms-1">(4)</span>
+            </div>
+            <h5 class="card-title text-start text-muted">Vintage Objects</h5>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal 12 -->
+      <div class="modal fade" id="productModal-12" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg modal-sm-down">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="productModalLabel-12">Vintage Objects</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+              <div class="row">
+                <!-- Image Section -->
+                <div class="col-12 col-md-6 mb-3 mb-md-0">
+                  <img src="father-day12.avif" class="img-fluid rounded card" alt="image">
+                </div>
+                <!-- Details Section -->
+                <div class="col-12 col-md-6">
+                  <h6 class="text-muted mb-2">Father's Day Card</h6>
+                  <h5 class="text-danger"><s>From Rs. 250</s> From Rs. 200</h5>
+                  <p class="mb-2"><strong>Brand:</strong> Shutterfly</p>
+                  <!-- Size Options -->
+                  <div class="mb-3">
+                    <div class="card-size-section">
+                      <h6 class="mb-3"><strong>Select Card Size:</strong></h6>
+                      <div class="size-option" data-size="standard">
+                        <label class="size-label d-flex align-items-center">
+                          <div class="ms-2">
+                            <h6>Standard (A5)</h6>
+                            <p class="text-muted mb-0">148 x 210mm</p>
+                          </div>
+                          <span class="ms-auto">Rs. 100</span>
+                        </label>
+                      </div>
+                      <div class="size-option" data-size="large">
+                        <label class="size-label d-flex align-items-center">
+                          <div class="ms-2">
+                            <h6>Large (A4)</h6>
+                            <p class="text-muted mb-0">210 x 297mm</p>
+                          </div>
+                          <span class="ms-auto">Rs. 200</span>
+                        </label>
+                      </div>
+                      <div class="size-option" data-size="giant">
+                        <label class="size-label d-flex align-items-center">
+                          <div class="ms-2">
+                            <h6>Giant (A3)</h6>
+                            <p class="text-muted mb-0">420 x 297mm</p>
+                          </div>
+                          <span class="ms-auto">Rs. 250</span>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Special Instructions -->
+                  <div class="mb-3">
+                    <h6 class="mb-3"><strong>Special Instructions:</strong></h6>
+                    <textarea class="form-control" rows="2"
+                      placeholder="Enter any further instructions here"></textarea>
+                  </div>
+                  <!-- Quantity and Add to Cart -->
+                  <div class="d-flex align-items-center">
+                    <button style="font-weight: bold; width: 30px; height: 40px;"
+                      class="btn border-0 text-danger mt-2 me-2" onclick="decrementQuantity(12)">-</button>
+                    <span style="font-size: 1.2rem; min-width: 20px; text-align: center;" id="quantity-12"
+                      class="mx-3">1</span>
+                    <button style="font-weight: bold; width: 30px; height: 40px;"
+                      class="btn border-0 text-danger mt-2 me-4" onclick="incrementQuantity(12)">+</button>
+                    <button style="background:#E3342F" id="favorite" onclick="select()"
+                      class="btn text-white mt-2 p-2 text-centre">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6 col-12 mb-4" id="card" data-brand="HallMark">
+        <div class="card h-100 border-0 position-relative">
+          <div class="sale-badge">15% off</div>
+          <button class="favorite-btn position-absolute" onclick="toggleFavorite()" id="heart-2">
+            <i class="bi bi-heart-fill"></i>
+          </button>
+          <img src="father-day13.avif" class="card card-img-top rounded" alt="image" data-bs-toggle="modal"
+            data-bs-target="#productModal-13">
+          <div class="card-body ps-0">
+            <!-- Rating Section -->
+            <div class="rating mb-2">
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-half"></i>
+              <i style="color: #E3342F;" class="bi bi-star"></i>
+              <span class="text-muted ms-1">(3.5)</span>
+            </div>
+            <h5 class="card-title text-start text-muted">Trex-cellent</h5>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal 13 -->
+      <div class="modal fade" id="productModal-13" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg modal-sm-down">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="productModalLabel-13">Trex-cellent</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+              <div class="row">
+                <!-- Image Section -->
+                <div class="col-12 col-md-6 mb-3 mb-md-0">
+                  <img src="father-day13.avif" class="img-fluid rounded card" alt="image">
+                </div>
+                <!-- Details Section -->
+                <div class="col-12 col-md-6">
+                  <h6 class="text-muted mb-2">Father's Day Card</h6>
+                  <h5 class="text-danger"><s>From Rs. 250</s> From Rs. 200</h5>
+                  <p class="mb-2"><strong>Brand:</strong> HallMark</p>
+                  <!-- Size Options -->
+                  <div class="mb-3">
+                    <div class="card-size-section">
+                      <h6 class="mb-3"><strong>Select Card Size:</strong></h6>
+                      <div class="size-option" data-size="standard">
+                        <label class="size-label d-flex align-items-center">
+                          <div class="ms-2">
+                            <h6>Standard (A5)</h6>
+                            <p class="text-muted mb-0">148 x 210mm</p>
+                          </div>
+                          <span class="ms-auto">Rs. 100</span>
+                        </label>
+                      </div>
+                      <div class="size-option" data-size="large">
+                        <label class="size-label d-flex align-items-center">
+                          <div class="ms-2">
+                            <h6>Large (A4)</h6>
+                            <p class="text-muted mb-0">210 x 297mm</p>
+                          </div>
+                          <span class="ms-auto">Rs. 200</span>
+                        </label>
+                      </div>
+                      <div class="size-option" data-size="giant">
+                        <label class="size-label d-flex align-items-center">
+                          <div class="ms-2">
+                            <h6>Giant (A3)</h6>
+                            <p class="text-muted mb-0">420 x 297mm</p>
+                          </div>
+                          <span class="ms-auto">Rs. 250</span>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Special Instructions -->
+                  <div class="mb-3">
+                    <h6 class="mb-3"><strong>Special Instructions:</strong></h6>
+                    <textarea class="form-control" rows="2"
+                      placeholder="Enter any further instructions here"></textarea>
+                  </div>
+                  <!-- Quantity and Add to Cart -->
+                  <div class="d-flex align-items-center">
+                    <button style="font-weight: bold; width: 30px; height: 40px;"
+                      class="btn border-0 text-danger mt-2 me-2" onclick="decrementQuantity(13)">-</button>
+                    <span style="font-size: 1.2rem; min-width: 20px; text-align: center;" id="quantity-13"
+                      class="mx-3">1</span>
+                    <button style="font-weight: bold; width: 30px; height: 40px;"
+                      class="btn border-0 text-danger mt-2 me-4" onclick="incrementQuantity(13)">+</button>
+                    <button style="background:#E3342F" id="favorite" onclick="select()"
+                      class="btn text-white mt-2 p-2 text-centre">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6 col-12 mb-4" id="card" data-brand="Target">
+        <div class="card h-100 border-0 position-relative">
+          <div class="sale-badge">15% off</div>
+          <button class="favorite-btn position-absolute" onclick="toggleFavorite()" id="heart-2">
+            <i class="bi bi-heart-fill"></i>
+          </button>
+          <img src="father-day14.avif" class="card card-img-top rounded" alt="image" data-bs-toggle="modal"
+            data-bs-target="#productModal-14">
+          <div class="card-body ps-0">
+            <!-- Rating Section -->
+            <div class="rating mb-2">
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-half"></i>
+              <span class="text-muted ms-1">(4.5)</span>
+            </div>
+            <h5 class="card-title text-start text-muted">Superstar Dad</h5>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal 14 -->
+      <div class="modal fade" id="productModal-14" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg modal-sm-down">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="productModalLabel-14">Superstar Dad</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+              <div class="row">
+                <!-- Image Section -->
+                <div class="col-12 col-md-6 mb-3 mb-md-0">
+                  <img src="father-day14.avif" class="img-fluid rounded card" alt="image">
+                </div>
+                <!-- Details Section -->
+                <div class="col-12 col-md-6">
+                  <h6 class="text-muted mb-2">Father's Day Card</h6>
+                  <h5 class="text-danger"><s>From Rs. 250</s> From Rs. 200</h5>
+                  <p class="mb-2"><strong>Brand:</strong> Target</p>
+                  <!-- Size Options -->
+                  <div class="mb-3">
+                    <div class="card-size-section">
+                      <h6 class="mb-3"><strong>Select Card Size:</strong></h6>
+                      <div class="size-option" data-size="standard">
+                        <label class="size-label d-flex align-items-center">
+                          <div class="ms-2">
+                            <h6>Standard (A5)</h6>
+                            <p class="text-muted mb-0">148 x 210mm</p>
+                          </div>
+                          <span class="ms-auto">Rs. 100</span>
+                        </label>
+                      </div>
+                      <div class="size-option" data-size="large">
+                        <label class="size-label d-flex align-items-center">
+                          <div class="ms-2">
+                            <h6>Large (A4)</h6>
+                            <p class="text-muted mb-0">210 x 297mm</p>
+                          </div>
+                          <span class="ms-auto">Rs. 200</span>
+                        </label>
+                      </div>
+                      <div class="size-option" data-size="giant">
+                        <label class="size-label d-flex align-items-center">
+                          <div class="ms-2">
+                            <h6>Giant (A3)</h6>
+                            <p class="text-muted mb-0">420 x 297mm</p>
+                          </div>
+                          <span class="ms-auto">Rs. 250</span>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Special Instructions -->
+                  <div class="mb-3">
+                    <h6 class="mb-3"><strong>Special Instructions:</strong></h6>
+                    <textarea class="form-control" rows="2"
+                      placeholder="Enter any further instructions here"></textarea>
+                  </div>
+                  <!-- Quantity and Add to Cart -->
+                  <div class="d-flex align-items-center">
+                    <button style="font-weight: bold; width: 30px; height: 40px;"
+                      class="btn border-0 text-danger mt-2 me-2" onclick="decrementQuantity(14)">-</button>
+                    <span style="font-size: 1.2rem; min-width: 20px; text-align: center;" id="quantity-14"
+                      class="mx-3">1</span>
+                    <button style="font-weight: bold; width: 30px; height: 40px;"
+                      class="btn border-0 text-danger mt-2 me-4" onclick="incrementQuantity(14)">+</button>
+                    <button style="background:#E3342F" id="favorite" onclick="select()"
+                      class="btn text-white mt-2 p-2 text-centre">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6 col-12 mb-4" id="card" data-brand="Papyrus">
+        <div class="card h-100 border-0 position-relative">
+          <div class="sale-badge">15% off</div>
+          <button class="favorite-btn position-absolute" onclick="toggleFavorite()" id="heart-2">
+            <i class="bi bi-heart-fill"></i>
+          </button>
+          <img src="father-day15.avif" class="card card-img-top rounded" alt="image" data-bs-toggle="modal"
+            data-bs-target="#productModal-15">
+          <div class="card-body ps-0">
+            <!-- Rating Section -->
+            <div class="rating mb-2">
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <span class="text-muted ms-1">(5)</span>
+            </div>
+            <h5 class="card-title text-start text-muted">Lively Letters</h5>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal 15 -->
+      <div class="modal fade" id="productModal-15" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg modal-sm-down">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="productModalLabel-15">Lively Letters</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+              <div class="row">
+                <!-- Image Section -->
+                <div class="col-12 col-md-6 mb-3 mb-md-0">
+                  <img src="father-day15.avif" class="img-fluid rounded card" alt="image">
+                </div>
+                <!-- Details Section -->
+                <div class="col-12 col-md-6">
+                  <h6 class="text-muted mb-2">Father's Day Card</h6>
+                  <h5 class="text-danger"><s>From Rs. 250</s> From Rs. 200</h5>
+                  <p class="mb-2"><strong>Brand:</strong> Papyrus</p>
+                  <!-- Size Options -->
+                  <div class="mb-3">
+                    <div class="card-size-section">
+                      <h6 class="mb-3"><strong>Select Card Size:</strong></h6>
+                      <div class="size-option" data-size="standard">
+                        <label class="size-label d-flex align-items-center">
+                          <div class="ms-2">
+                            <h6>Standard (A5)</h6>
+                            <p class="text-muted mb-0">148 x 210mm</p>
+                          </div>
+                          <span class="ms-auto">Rs. 100</span>
+                        </label>
+                      </div>
+                      <div class="size-option" data-size="large">
+                        <label class="size-label d-flex align-items-center">
+                          <div class="ms-2">
+                            <h6>Large (A4)</h6>
+                            <p class="text-muted mb-0">210 x 297mm</p>
+                          </div>
+                          <span class="ms-auto">Rs. 200</span>
+                        </label>
+                      </div>
+                      <div class="size-option" data-size="giant">
+                        <label class="size-label d-flex align-items-center">
+                          <div class="ms-2">
+                            <h6>Giant (A3)</h6>
+                            <p class="text-muted mb-0">420 x 297mm</p>
+                          </div>
+                          <span class="ms-auto">Rs. 250</span>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Special Instructions -->
+                  <div class="mb-3">
+                    <h6 class="mb-3"><strong>Special Instructions:</strong></h6>
+                    <textarea class="form-control" rows="2"
+                      placeholder="Enter any further instructions here"></textarea>
+                  </div>
+                  <!-- Quantity and Add to Cart -->
+                  <div class="d-flex align-items-center">
+                    <button style="font-weight: bold; width: 30px; height: 40px;"
+                      class="btn border-0 text-danger mt-2 me-2" onclick="decrementQuantity(15)">-</button>
+                    <span style="font-size: 1.2rem; min-width: 20px; text-align: center;" id="quantity-15"
+                      class="mx-3">1</span>
+                    <button style="font-weight: bold; width: 30px; height: 40px;"
+                      class="btn border-0 text-danger mt-2 me-4" onclick="incrementQuantity(15)">+</button>
+                    <button style="background:#E3342F" id="favorite" onclick="select()"
+                      class="btn text-white mt-2 p-2 text-centre">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 col-12 mb-4" id="card" data-brand="Archies">
+        <div class="card h-100 border-0 position-relative">
+          <div class="sale-badge">15% off</div>
+          <button class="favorite-btn position-absolute" onclick="toggleFavorite()" id="heart-16">
+            <i class="bi bi-heart-fill"></i>
+          </button>
+          <img src="father-day16.avif" class="card card-img-top rounded" alt="image" data-bs-toggle="modal"
+            data-bs-target="#productModal-16">
+          <div class="card-body ps-0">
+            <!-- Rating Section -->
+            <div class="rating mb-2">
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star-fill"></i>
+              <i style="color: #E3342F;" class="bi bi-star"></i>
+              <span class="text-muted ms-1">(4)</span>
+            </div>
+            <h5 class="card-title text-start text-muted">Polaroid</h5>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal 16 -->
+      <div class="modal fade" id="productModal-16" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg modal-sm-down">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="productModalLabel-16">Polaroid</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+              <div class="row">
+                <!-- Image Section -->
+                <div class="col-12 col-md-6 mb-3 mb-md-0">
+                  <img src="father-day16.avif" class="img-fluid rounded card" alt="image">
+                </div>
+                <!-- Details Section -->
+                <div class="col-12 col-md-6">
+                  <h6 class="text-muted mb-2">Father's Day Card</h6>
+                  <h5 class="text-danger"><s>From Rs. 250</s> From Rs. 200</h5>
+                  <p class="mb-2"><strong>Brand:</strong> Archies</p>
+                  <!-- Size Options -->
+                  <div class="mb-3">
+                    <div class="card-size-section">
+                      <h6 class="mb-3"><strong>Select Card Size:</strong></h6>
+                      <div class="size-option" data-size="standard">
+                        <label class="size-label d-flex align-items-center">
+                          <div class="ms-2">
+                            <h6>Standard (A5)</h6>
+                            <p class="text-muted mb-0">148 x 210mm</p>
+                          </div>
+                          <span class="ms-auto">Rs. 100</span>
+                        </label>
+                      </div>
+                      <div class="size-option" data-size="large">
+                        <label class="size-label d-flex align-items-center">
+                          <div class="ms-2">
+                            <h6>Large (A4)</h6>
+                            <p class="text-muted mb-0">210 x 297mm</p>
+                          </div>
+                          <span class="ms-auto">Rs. 200</span>
+                        </label>
+                      </div>
+                      <div class="size-option" data-size="giant">
+                        <label class="size-label d-flex align-items-center">
+                          <div class="ms-2">
+                            <h6>Giant (A3)</h6>
+                            <p class="text-muted mb-0">420 x 297mm</p>
+                          </div>
+                          <span class="ms-auto">Rs. 250</span>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Special Instructions -->
+                  <div class="mb-3">
+                    <h6 class="mb-3"><strong>Special Instructions:</strong></h6>
+                    <textarea class="form-control" rows="2"
+                      placeholder="Enter any further instructions here"></textarea>
+                  </div>
+                  <!-- Quantity and Add to Cart -->
+                  <div class="d-flex align-items-center">
+                    <button style="font-weight: bold; width: 30px; height: 40px;"
+                      class="btn border-0 text-danger mt-2 me-2" onclick="decrementQuantity(16)">-</button>
+                    <span style="font-size: 1.2rem; min-width: 20px; text-align: center;" id="quantity-16"
+                      class="mx-3">1</span>
+                    <button style="font-weight: bold; width: 30px; height: 40px;"
+                      class="btn border-0 text-danger mt-2 me-4" onclick="incrementQuantity(16)">+</button>
+                    <button style="background:#E3342F" id="favorite" onclick="select()"
+                      class="btn text-white mt-2 p-2 text-centre">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-light text-dark py-5">
+    <div class="container">
+      <div class="row justify-content-center text-center text-md-start">
+        <!-- Categories -->
+        <div class="col-6 col-md-2 mb-4">
+          <h6 class="fw-bold mb-3">Celebrations</h6>
+          <ul class="list-unstyled">
+            <li><a href="/birthday.html" class="text-dark">Birthday Cards</a></li>
+            <li><a href="/graduation.html" class="text-dark">Graduation Cards</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-2 mb-4">
+          <h6 class="fw-bold mb-3">With Love</h6>
+          <ul class="list-unstyled">
+            <li><a href="/wedding.html" class="text-dark">Wedding Cards</a></li>
+            <li><a href="/anniversary.html" class="text-dark">Anniversary Cards</a></li>
+            <li><a href="/engagement.html" class="text-dark">Engagement Cards</a></li>
+            <li><a href="/valentine.html" class="text-dark">Valentine Cards</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-2 mb-4">
+          <h6 class="fw-bold mb-3">Greeting Cards</h6>
+          <ul class="list-unstyled">
+            <li><a href="/thank-you.html" class="text-dark">Thank You</a></li>
+            <li><a href="/mother-day.html" class="text-dark">Mother's Day</a></li>
+            <li><a href="/father-day.html" class="text-dark">Father's Day</a></li>
+            <li><a href="/sorry.html" class="text-dark">Sorry Cards</a></li>
+          </ul>
+        </div>
+
+        <!-- Company Info -->
+        <div class="col-6 col-md-2 mb-4">
+          <h6 class="fw-bold mb-3">Company</h6>
+          <ul class="list-unstyled">
+            <li><a href="/about-us.html" class="text-dark">About Us</a></li>
+            <li><a href="#" class="text-dark">Blog</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-2 mb-4">
+          <h6 class="fw-bold mb-3">Support</h6>
+          <ul class="list-unstyled">
+            <li><a href="/contact-us.html" class="text-dark">Contact Us</a></li>
+            <li><a href="#" class="text-dark">Help</a></li>
+            <li><a href="#" class="text-dark">Privacy Policy</a></li>
+            <li><a href="#" class="text-dark">Terms of Use</a></li>
+          </ul>
+        </div>
+
+        <!-- Social Media -->
+        <div class="col-12 col-md-2 text-center mb-4">
+          <h6 class="fw-bold mb-3">Follow Us</h6>
+          <div class="d-flex justify-content-center">
+            <a href="https://www.facebook.com" class="me-2 text-dark social-icon"><i class="fab fa-facebook"></i></a>
+            <a href="https://www.pinterest.com" class="me-2 text-dark social-icon"><i class="fab fa-pinterest"></i></a>
+            <a href="https://www.youtube.com" class="me-2 text-dark social-icon"><i class="fab fa-youtube"></i></a>
+            <a href="https://www.instagram.com" class="me-2 text-dark social-icon"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.tiktok.com" class="me-2 text-dark social-icon"><i class="fab fa-tiktok"></i></a>
+            <a href="https://web.whatsapp.com" class="me-2 text-dark social-icon"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>
+      <hr style="color: #bbb;">
+      <!-- Copyright -->
+      <div class="text-center">
+        <p class="mb-0">&copy; 2025 Red Cards Limited. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function filterProducts(brand) {
+      // Show/hide cards based on brand
+      document.querySelectorAll('#card').forEach(card => {
+        card.style.display = (brand === 'all' || card.dataset.brand === brand) ? 'block' : 'none';
+      });
+
+      // Update the active class in the dropdown
+      document.querySelectorAll('.dropdown-item').forEach(item => item.classList.remove('active'));
+      document.querySelector(`.dropdown-item[onclick="filterProducts('${brand}')"]`)?.classList.add('active');
+    }
+
+    function toggleFavorite(id) {
+      document.getElementById(`heart-${id}`);
+      alert("Item added to favorites successfully!");
+
+    }
+
+    function incrementQuantity(i) {
+      // Dynamically target the quantity span using the unique id
+      const quantity = document.getElementById(`quantity-${i}`);
+      // Increment the quantity value
+      quantity.textContent = parseInt(quantity.textContent) + 1;
+    }
+
+    function decrementQuantity(i) {
+      // Dynamically target the quantity span using the unique id
+      const quantity = document.getElementById(`quantity-${i}`);
+      // Decrement the quantity value, ensuring it doesn't go below 1
+      if (parseInt(quantity.textContent) > 1) {
+        quantity.textContent = parseInt(quantity.textContent) - 1;
+      }
+    }
+
+    function select() {
+      document.getElementById('favorite');
+      alert("Item added to cart successfully!");
+      location.assign("father-day.html");
+    }
+
+    // Select all size options
+    const options = document.querySelectorAll('.size-option');
+
+    options.forEach(option => {
+      option.onclick = () => {
+        options.forEach(opt => opt.classList.remove('selected')); // Remove 'selected' from all options
+        option.classList.add('selected'); // Add 'selected' to the clicked option
+      };
+    });
+
+  </script>
+</body>
+
+</html>
